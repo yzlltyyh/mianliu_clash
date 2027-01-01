@@ -1,0 +1,61 @@
+# 供 abroad_clash.ini 使用。沿用原订阅的端口及管理地址，不在本机开放 DNS 监听。
+port: 7890
+socks-port: 7891
+allow-lan: true
+mode: Rule
+log-level: info
+external-controller: 127.0.0.1:9090
+
+# 仅声明 TUN 启用时的端口 53 接管规则，开关由客户端管理。
+tun:
+  dns-hijack:
+    - any:53
+    - tcp://any:53
+
+dns:
+  enable: true
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+    - '*'
+    - '+.lan'
+    - '+.local'
+    - '+.localhost'
+    - '+.home.arpa'
+    - 'time.*.com'
+    - 'ntp.*.com'
+    - '+.pool.ntp.org'
+    - '+.market.xiaomi.com'
+    - dns.msftncsi.com
+    - www.msftncsi.com
+    - www.msftconnecttest.com
+  prefer-h3: false
+  respect-rules: false
+  # 只用 IP 形式的加密 DNS 解析上游本身，避免明文引导及循环。
+  default-nameserver:
+    - https://223.5.5.5/dns-query
+    - https://223.6.6.6/dns-query
+  proxy-server-nameserver: &cn
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+  # 只用 IP 型节点建立海外 DoH。不并发查询国内 DNS，不配置明文或系统回退。
+  nameserver: &global
+    - 'https://1.1.1.1/dns-query#🧭 DNS'
+    - 'https://8.8.8.8/dns-query#🧭 DNS'
+  nameserver-policy:
+    # 仅保留局域网专属名称给系统解析。
+    '+.lan,+.local,+.localhost,+.home.arpa': system
+    # 精确例外优先于 GeoSite，尤其是同时托管国内和国际接口的云域名。
+    '+.kimi.ai,+.moonshot.ai,+.z.ai,+.minimax.io,+.hailuoai.video,+.coze.com,+.qwen.ai,+.siliconflow.com': *global
+    'ark.ap-southeast.bytepluses.com,dashscope-intl.aliyuncs.com,dashscope-us.aliyuncs.com,coding-intl.dashscope.aliyuncs.com,cn-hongkong.dashscope.aliyuncs.com': *global
+    '+.ap-southeast-1.maas.aliyuncs.com,+.ap-northeast-1.maas.aliyuncs.com,+.us-east-1.maas.aliyuncs.com,+.eu-central-1.maas.aliyuncs.com,+.cn-hongkong.maas.aliyuncs.com': *global
+    '+.bing.com,+.bing.net,+.bingapis.com,+.copilot.microsoft.com,+.githubcopilot.com': *global
+    'bitunix-public.oss-ap-northeast-1.aliyuncs.com,+.mypikpak.com': *global
+    '+.cn,+.deepseek.com,+.deepseeksvc.com,+.kimi.com,+.minimaxi.com,+.doubao.com,+.doubaocdn.com,+.hailuoai.com,+.qianwen.com': *cn
+    'dashscope.aliyuncs.com,coding.dashscope.aliyuncs.com,+.cn-beijing.maas.aliyuncs.com,ark.cn-beijing.volces.com,gator.volces.com,tab.volces.com,apmplus.volces.com': *cn
+    '+.cn.bing.com,+.cn.bing.net,+.cn.mm.bing.net,bj1.api.bing.com': *cn
+    'fonts.googleapis.com,fonts.gstatic.com,dl.google.com,cn.download.nvidia.com,officecdnmac.microsoft.com,res.cdn.office.net,res-1.cdn.office.net,res-2.cdn.office.net,res-h3.public.cdn.office.net': *cn
+    'dcn01.ps4.update.playstation.net,dcn01.ps5.update.playstation.net,+.ip138.com,+.xiumi.us': *cn
+    'geosite:cn,apple@cn,microsoft@cn,steam@cn,category-game-platforms-download@cn': *cn
+    # 客户端若只覆写 nameserver，仍可由此项处理未分类域名。须排在地理规则之后。
+    '+.*': *global
