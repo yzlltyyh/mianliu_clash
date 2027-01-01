@@ -1,0 +1,43 @@
+# 国内 AI 专用入口。先于 bing.com 等通配规则，别在这里放共享云服务的根域名。
+# https://www.kimi.com/help/kimi-code/faq
+DOMAIN-SUFFIX,kimi.com
+DOMAIN-SUFFIX,moonshot.cn
+DOMAIN-SUFFIX,deepseek.com
+DOMAIN-SUFFIX,deepseeksvc.com
+DOMAIN-SUFFIX,bigmodel.cn
+DOMAIN-SUFFIX,chatglm.cn
+DOMAIN-SUFFIX,zhipuai.cn
+DOMAIN-SUFFIX,minimaxi.com
+DOMAIN-SUFFIX,minimax.cn
+DOMAIN-SUFFIX,hailuoai.com
+DOMAIN-SUFFIX,doubao.com
+DOMAIN-SUFFIX,doubaocdn.com
+DOMAIN-SUFFIX,coze.cn
+DOMAIN-SUFFIX,siliconflow.cn
+DOMAIN-SUFFIX,modelscope.cn
+DOMAIN-SUFFIX,qianwen.com
+DOMAIN-SUFFIX,metaso.cn
+DOMAIN,mindsearch.openxlab.org.cn
+DOMAIN,yuanbao.tencent.com
+DOMAIN,hunyuan.tencent.com
+DOMAIN,yiyan.baidu.com
+DOMAIN,tongyi.aliyun.com
+DOMAIN,ark.cn-beijing.volces.com
+
+# 阿里云百炼北京，含 Coding Plan、试用及专属业务空间
+# https://help.aliyun.com/zh/model-studio/base-url
+DOMAIN,dashscope.aliyuncs.com
+DOMAIN,coding.dashscope.aliyuncs.com
+DOMAIN-SUFFIX,cn-beijing.maas.aliyuncs.com
+
+# 国内版 Bing，Copilot 和国际版 Bing 仍进 AI 组
+DOMAIN-SUFFIX,bing.com.cn
+DOMAIN-SUFFIX,cn.bing.com
+DOMAIN-SUFFIX,cn.bing.net
+DOMAIN-SUFFIX,cn.mm.bing.net
+DOMAIN,bj1.api.bing.com
+
+# DeepSeek、Kimi 等使用的火山引擎遥测与实验端点，也服务其他应用
+DOMAIN,gator.volces.com
+DOMAIN,tab.volces.com
+DOMAIN,apmplus.volces.com

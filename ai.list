@@ -66,7 +66,6 @@ DOMAIN,aiplatform.mtls.googleapis.com
 
 # Bing、Microsoft Copilot、GitHub Copilot
 DOMAIN-SUFFIX,bing.com
-DOMAIN-SUFFIX,bing.com.cn
 DOMAIN-SUFFIX,bing.net
 DOMAIN-SUFFIX,bingapis.com
 DOMAIN-SUFFIX,copilot.microsoft.com
@@ -106,30 +105,27 @@ DOMAIN-SUFFIX,cursor-cdn.com
 DOMAIN-SUFFIX,cursorvm.com
 DOMAIN-SUFFIX,openrouter.ai
 
-# 国内 AI 服务与 API
-DOMAIN-SUFFIX,deepseek.com
-DOMAIN,mindsearch.openxlab.org.cn
-DOMAIN-SUFFIX,kimi.com
-DOMAIN-SUFFIX,moonshot.cn
+# 海外版及国际 API。国内入口单列在 ai-cn.list。
+DOMAIN-SUFFIX,kimi.ai
 DOMAIN-SUFFIX,moonshot.ai
-DOMAIN-SUFFIX,bigmodel.cn
-DOMAIN-SUFFIX,chatglm.cn
 DOMAIN-SUFFIX,z.ai
 DOMAIN-SUFFIX,minimax.io
-DOMAIN-SUFFIX,minimaxi.com
 DOMAIN-SUFFIX,hailuoai.video
-DOMAIN-SUFFIX,doubao.com
-DOMAIN,ark.cn-beijing.volces.com
 DOMAIN-SUFFIX,coze.com
-DOMAIN-SUFFIX,coze.cn
 DOMAIN-SUFFIX,qwen.ai
-DOMAIN,dashscope.aliyuncs.com
+DOMAIN-SUFFIX,siliconflow.com
+DOMAIN,ark.ap-southeast.bytepluses.com
+# 海外及香港的共享网关与专属业务空间须先于阿里云通用规则
+# https://help.aliyun.com/zh/model-studio/base-url
 DOMAIN,dashscope-intl.aliyuncs.com
-# DeepSeek 网页的数据上报与 A/B 实验，Kimi 网页的性能与错误上报
-# 火山引擎的这三个接收域名也服务其他应用
-DOMAIN,gator.volces.com
-DOMAIN,tab.volces.com
-DOMAIN,apmplus.volces.com
+DOMAIN,dashscope-us.aliyuncs.com
+DOMAIN,cn-hongkong.dashscope.aliyuncs.com
+DOMAIN,coding-intl.dashscope.aliyuncs.com
+DOMAIN-SUFFIX,ap-southeast-1.maas.aliyuncs.com
+DOMAIN-SUFFIX,ap-northeast-1.maas.aliyuncs.com
+DOMAIN-SUFFIX,eu-central-1.maas.aliyuncs.com
+DOMAIN-SUFFIX,us-east-1.maas.aliyuncs.com
+DOMAIN-SUFFIX,cn-hongkong.maas.aliyuncs.com
 
 # 图像、翻译与独立服务
 DOMAIN,firefly.adobe.com
